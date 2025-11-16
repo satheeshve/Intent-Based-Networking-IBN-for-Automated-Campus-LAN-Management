@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample YANG Model: VLAN Configuration for Campus LAN -->
+
+<vlans xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-vlan">
+  
+  <!-- VLAN 10: Admin Network -->
+  <vlan-list>
+    <id>10</id>
+    <name>ADMIN</name>
+    <status>active</status>
+    <shutdown>false</shutdown>
+  </vlan-list>
+  
+  <!-- VLAN 20: Teachers Network -->
+  <vlan-list>
+    <id>20</id>
+    <name>TEACHERS</name>
+    <status>active</status>
+    <shutdown>false</shutdown>
+  </vlan-list>
+  
+  <!-- VLAN 30: Students Network -->
+  <vlan-list>
+    <id>30</id>
+    <name>STUDENTS</name>
+    <status>active</status>
+    <shutdown>false</shutdown>
+  </vlan-list>
+  
+  <!-- VLAN 40: Server Network -->
+  <vlan-list>
+    <id>40</id>
+    <name>SERVERS</name>
+    <status>active</status>
+    <shutdown>false</shutdown>
+  </vlan-list>
+  
+  <!-- VLAN 50: Guest Network -->
+  <vlan-list>
+    <id>50</id>
+    <name>GUEST</name>
+    <status>active</status>
+    <shutdown>false</shutdown>
+  </vlan-list>
+  
+</vlans>
+
+<!-- VLAN Interface Configuration -->
+<interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+  
+  <!-- VLAN 10 Interface -->
+  <interface>
+    <name>Vlan10</name>
+    <description>Admin Management Network</description>
+    <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:l3ipvlan</type>
+    <enabled>true</enabled>
+    <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
+      <address>
+        <ip>10.10.0.1</ip>
+        <netmask>255.255.255.0</netmask>
+      </address>
+    </ipv4>
+  </interface>
+  
+  <!-- VLAN 20 Interface -->
+  <interface>
+    <name>Vlan20</name>
+    <description>Teachers Network</description>
+    <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:l3ipvlan</type>
+    <enabled>true</enabled>
+    <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
+      <address>
+        <ip>10.20.0.1</ip>
+        <netmask>255.255.255.0</netmask>
+      </address>
+    </ipv4>
+  </interface>
+  
+  <!-- VLAN 30 Interface -->
+  <interface>
+    <name>Vlan30</name>
+    <description>Students Network</description>
+    <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:l3ipvlan</type>
+    <enabled>true</enabled>
+    <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
+      <address>
+        <ip>10.30.0.1</ip>
+        <netmask>255.255.255.0</netmask>
+      </address>
+    </ipv4>
+  </interface>
+  
+  <!-- VLAN 40 Interface -->
+  <interface>
+    <name>Vlan40</name>
+    <description>Server Network</description>
+    <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:l3ipvlan</type>
+    <enabled>true</enabled>
+    <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
+      <address>
+        <ip>10.40.0.1</ip>
+        <netmask>255.255.255.0</netmask>
+      </address>
+    </ipv4>
+  </interface>
+  
+  <!-- VLAN 50 Interface -->
+  <interface>
+    <name>Vlan50</name>
+    <description>Guest WiFi Network</description>
+    <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:l3ipvlan</type>
+    <enabled>true</enabled>
+    <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
+      <address>
+        <ip>10.50.0.1</ip>
+        <netmask>255.255.255.0</netmask>
+      </address>
+    </ipv4>
+  </interface>
+  
+</interfaces>

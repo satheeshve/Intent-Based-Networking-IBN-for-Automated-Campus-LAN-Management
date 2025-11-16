@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample YANG Model: ACL Configuration for IBN System -->
+<!-- Based on IETF ACL YANG Model (RFC 8519) -->
+
+<acls xmlns="urn:ietf:params:xml:ns:yang:ietf-access-control-list">
+  
+  <!-- Example 1: Block Social Media for Students -->
+  <acl>
+    <name>ACL_BLOCK_SOCIAL_MEDIA</name>
+    <type>ipv4-acl-type</type>
+    <aces>
+      <ace>
+        <name>DENY_FACEBOOK</name>
+        <matches>
+          <ipv4>
+            <source-ipv4-network>10.30.0.0/24</source-ipv4-network>
+            <destination-ipv4-network>157.240.0.0/16</destination-ipv4-network>
+          </ipv4>
+          <tcp>
+            <destination-port>
+              <port>443</port>
+            </destination-port>
+          </tcp>
+        </matches>
+        <actions>
+          <forwarding>drop</forwarding>
+        </actions>
+      </ace>
+      
+      <ace>
+        <name>DENY_INSTAGRAM</name>
+        <matches>
+          <ipv4>
+            <source-ipv4-network>10.30.0.0/24</source-ipv4-network>
+            <destination-ipv4-network>31.13.0.0/16</destination-ipv4-network>
+          </ipv4>
+        </matches>
+        <actions>
+          <forwarding>drop</forwarding>
+        </actions>
+      </ace>
+      
+      <ace>
+        <name>DENY_YOUTUBE</name>
+        <matches>
+          <ipv4>
+            <source-ipv4-network>10.30.0.0/24</source-ipv4-network>
+            <destination-ipv4-network>172.217.0.0/16</destination-ipv4-network>
+          </ipv4>
+        </matches>
+        <actions>
+          <forwarding>drop</forwarding>
+        </actions>
+      </ace>
+    </aces>
+  </acl>
+  
+  <!-- Example 2: Allow Teachers to Access Server VLAN -->
+  <acl>
+    <name>ACL_ALLOW_TEACHERS_SERVER</name>
+    <type>ipv4-acl-type</type>
+    <aces>
+      <ace>
+        <name>PERMIT_TEACHER_TO_SERVER</name>
+        <matches>
+          <ipv4>
+            <source-ipv4-network>10.20.0.0/24</source-ipv4-network>
+            <destination-ipv4-network>10.40.0.0/24</destination-ipv4-network>
+          </ipv4>
+        </matches>
+        <actions>
+          <forwarding>accept</forwarding>
+        </actions>
+      </ace>
+    </aces>
+  </acl>
+  
+  <!-- Example 3: Deny Guest Access to Internal Networks -->
+  <acl>
+    <name>ACL_GUEST_ISOLATION</name>
+    <type>ipv4-acl-type</type>
+    <aces>
+      <ace>
+        <name>DENY_GUEST_TO_INTERNAL</name>
+        <matches>
+          <ipv4>
+            <source-ipv4-network>10.50.0.0/24</source-ipv4-network>
+            <destination-ipv4-network>10.0.0.0/8</destination-ipv4-network>
+          </ipv4>
+        </matches>
+        <actions>
+          <forwarding>drop</forwarding>
+        </actions>
+      </ace>
+      
+      <ace>
+        <name>PERMIT_GUEST_TO_INTERNET</name>
+        <matches>
+          <ipv4>
+            <source-ipv4-network>10.50.0.0/24</source-ipv4-network>
+            <destination-ipv4-network>0.0.0.0/0</destination-ipv4-network>
+          </ipv4>
+        </matches>
+        <actions>
+          <forwarding>accept</forwarding>
+        </actions>
+      </ace>
+    </aces>
+  </acl>
+  
+</acls>

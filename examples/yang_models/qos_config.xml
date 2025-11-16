@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample YANG Model: QoS Configuration for IBN System -->
+<!-- Prioritize VoIP Traffic -->
+
+<policy-maps xmlns="urn:cisco:params:xml:ns:yang:Cisco-IOS-XE-policy">
+  
+  <!-- QoS Policy: Prioritize VoIP Traffic -->
+  <policy-map>
+    <name>PRIORITIZE_VOIP</name>
+    <class>
+      <name>VOIP_TRAFFIC</name>
+      <action-list>
+        <action-type>set</action-type>
+        <set>
+          <dscp>
+            <dscp-val>ef</dscp-val>
+          </dscp>
+        </set>
+      </action-list>
+      <action-list>
+        <action-type>priority</action-type>
+        <priority>
+          <level>1</level>
+          <percent>30</percent>
+        </priority>
+      </action-list>
+    </class>
+    
+    <class>
+      <name>VIDEO_TRAFFIC</name>
+      <action-list>
+        <action-type>set</action-type>
+        <set>
+          <dscp>
+            <dscp-val>af41</dscp-val>
+          </dscp>
+        </set>
+      </action-list>
+      <action-list>
+        <action-type>bandwidth</action-type>
+        <bandwidth>
+          <percent>40</percent>
+        </bandwidth>
+      </action-list>
+    </class>
+    
+    <class>
+      <name>class-default</name>
+      <action-list>
+        <action-type>bandwidth</action-type>
+        <bandwidth>
+          <percent>30</percent>
+        </bandwidth>
+      </action-list>
+      <action-list>
+        <action-type>random-detect</action-type>
+      </action-list>
+    </class>
+  </policy-map>
+  
+  <!-- Class Maps for Traffic Classification -->
+  <class-maps>
+    <class-map>
+      <name>VOIP_TRAFFIC</name>
+      <prematch>match-all</prematch>
+      <match>
+        <protocol>
+          <protocol-name>rtp</protocol-name>
+        </protocol>
+      </match>
+      <match>
+        <ip>
+          <dscp>ef</dscp>
+        </ip>
+      </match>
+    </class-map>
+    
+    <class-map>
+      <name>VIDEO_TRAFFIC</name>
+      <prematch>match-all</prematch>
+      <match>
+        <protocol>
+          <protocol-name>tcp</protocol-name>
+        </protocol>
+      </match>
+      <match>
+        <access-group>
+          <name>VIDEO_ACL</name>
+        </access-group>
+      </match>
+    </class-map>
+  </class-maps>
+  
+</policy-maps>
